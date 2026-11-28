@@ -2,6 +2,23 @@
   "schema": 1,
   "releases": [
     {
+      "id": "5bdda45c-290e-4822-b6db-f9aa7f498fef",
+      "skillId": "s-8ba890829a14c4a656ac",
+      "directory": "cocos-game-to-english",
+      "name": "cocos-game-to-english",
+      "version": "v124",
+      "createdAt": "2026-11-28T21:48:09.076Z",
+      "summary": "文件变更：新增 3，修改 1，移除 0。",
+      "changes": {
+        "added": 3,
+        "modified": 1,
+        "deleted": 0
+      },
+      "treeHash": "c7c22aecfdafaa99ebebfe49db26f451e3ccca8efd899d363379c9d32902736f",
+      "bytes": 41087,
+      "fileCount": 66
+    },
+    {
       "id": "f5cca18f-9078-44b2-bc90-6f061b777c2e",
       "skillId": "s-8ba890829a14c4a656ac",
       "directory": "cocos-game-to-english",

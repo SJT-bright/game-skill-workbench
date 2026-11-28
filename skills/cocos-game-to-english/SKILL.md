@@ -20,21 +20,23 @@ description: "把可运行的中文 Cocos 游戏英化，保留玩法、关卡�
 
 遇到当前授权范围内的故障，执行 Agent 按[自动返修](../cocos-english-pack/remake-core/references/execution-policy.md#当前任务中的自动返修)当轮修复、复验，继续原任务。失败输出中的重试命令在原因修正后执行。
 
+**美工阶段不停下汇报（ART-12）**：首轮美工到英文试玩之间只跑 `run_skill.py art-until-done --project <工程>`，按 `[EXACT_NEXT_COMMAND]` 修并复跑直至 `[ART_DONE]`，再走试玩入口；中途不汇报、不提问，只交通过美工检查的链接。见[美工入口](../cocos-english-pack/remake-art/SKILL.md)。
+
 ## 零主观判断执行铁律
 
-1. **整款英化或交接的第一步运行自动驾驶状态机**：仅优化侧栏时执行上面的专项。整款英化或交接收到压缩包、源码目录、交接目录或导出目录时，第一条命令必须运行 `python <skills>/cocos-game-to-english/scripts/run_skill.py next "<目标路径>"`（别名 `status` / `autopilot`）。脚本自动判定唯一路由（`source_fresh` / `source_in_progress` / `handoff` / `preview_or_package_only`）、当前阶段（`1`～`5`）、引擎与本机 Creator 路径及钱包策略；**严格执行工具末尾输出的 `[EXACT_NEXT_COMMAND]`，禁止模型自行猜测跳步**。
-2. **禁止伪造证据与绕过检查；允许必要的兼容诊断**：不在工程 `docs/`、`qa/` 手写一次性测试或改账本脚本，不手工拼凑 `known-issue-review.json` 指纹；审查包用 `run_skill.py build-review-bundle` 生成。遇到已复现的命令失败、版本识别或构建路径兼容问题，先核日志、实际命令和配置，允许只读查阅相关内部实现；在用户已经授权的范围内对独立候选做最小兼容修补并复验，不因“内部脚本”字样重复索取授权。不得修改验收门槛、伪造完成状态或借诊断绕过检查。用户要求仅交 ZIP 时只改独立副本，不覆盖安装。
-3. **现成测试包一键预览**：用户仅需预览现成 TikTok 测试 `.zip` 或仅含 `game.js + game.json` 的导出目录时，直接运行 `python <skills>/cocos-game-to-english/scripts/run_skill.py preview "<路径>" --quick-preview --open`（或 `run_skill.py quick-preview "<路径>" --open`）挂载实际成品；交付前仍须核对同版构建、冷启动首屏、真实鼠标开局和代表玩法。已有项目的正式阶段按项目入口继续。
-4. **批量美工前先确认 Native 能开局。** 新中文工程在第 1 阶段运行 `native-preflight`。先用同一份诊断 Native 核算主包、各分包和总包的未压缩字节与可用空间，再实测首页、首屏资源和真实触摸进入游戏。同版结果沿用。美工批量生产按开工预算安排首批，实际导入后核算图集。第 3 阶段的正式候选先用 `web-mobile` 完成中文专项与美工检查，再从定稿源码导出一次同版 ByteDance。
+1. **首步运行自动驾驶状态机**：仅优化侧栏时执行上述专项。其余整款英化或交接收包后，第一条命令运行 `python <skills>/cocos-game-to-english/scripts/run_skill.py next "<目标路径>"`（别名 `status` / `autopilot`），自动锁定唯一路由（`source_fresh` / `source_in_progress` / `handoff` / `preview_or_package_only`）、阶段（`1`～`5`）、引擎路径与钱包策略；**严格执行 `[EXACT_NEXT_COMMAND]`，禁止跳步**。
+2. **禁伪造证据、允许授权内最小兼容修补**：不在工程 `docs/`、`qa/` 手写一次性测试、改账本脚本或手拼 `known-issue-review.json` 指纹；审查包用 `run_skill.py build-review-bundle` 生成。遇已复现的命令失败或路径兼容问题，先核日志与配置，允许只读查阅并在授权范围内对独立候选做最小修补后复验，不降门槛。要求仅交 ZIP 时只改独立副本，不覆盖安装。
+3. **现成测试包一键预览**：仅预览现成 TikTok 测试 `.zip` 或 `game.js + game.json` 导出目录时，运行 `run_skill.py quick-preview "<路径>" --open`；交付前仍核同版构建、冷启动首屏、真实鼠标开局与代表玩法。
+4. **接图前核 Native 能开局（不挡生图与看图）**：新中文工程第 1 阶段跑 `native-preflight`；未完成时美工照常生图并交 Gemini（`visual_review_agy.py`）看图，不自己看图，图留工作目录（`art-factory` 退出码 6），通过后原命令复跑接图。同一诊断 Native 核主包、分包、总包字节与触摸进关，同版沿用；第 3 阶段先 `web-mobile` 过中文与美工检查，再单次导出同版 ByteDance。
 
 ## 开工与共用规则
 
-首页制作先按[双入口接线](../cocos-english-pack/remake-core/references/tiktok-home-growth.md#首页设计时接好两个平台入口)接通 PROFILE 和 SHORTCUT。首个集成 Native 包实点验证任务 SDK 晚到后的两条路径。发现零请求、错调或重复，直接修工作副本、重建、复测。
+首页先按[双入口接线](../cocos-english-pack/remake-core/references/tiktok-home-growth.md#首页设计时接好两个平台入口)接通 PROFILE 与 SHORTCUT；首个集成 Native 包实点验证任务 SDK 晚到后的两条路径，零请求、错调或重复直接修、重建、复测。
 
-- 新中文源码运行 `run_skill.py start --input "<源码.zip或目录>" --work "<工作副本>" --route source` 安全解包，交中文原版试玩后接着开工；已有工作副本先看只读计划，核对后加 `--apply`，见[开工调度](../cocos-english-pack/cocos-game-to-english/references/start-project.md)。找不到 Python 或引擎时先按[环境准备](../cocos-english-pack/cocos-game-to-english/references/portable-environment.md)处理。
-- 开工记录 `docs/checks/workflow.json` 的 `route`：中文源码从零制作用 `source`，已完成源码与同版测试 ZIP 用 `handoff`（运行 `run_skill.py start --input "<工程>" --route handoff` 自动核对身份并写出 `docs/handoff-baseline.json`）。后者先核身份和恢复有效记录，不重做中文原版或已完成制作。旧项目是否采用标准件先看 `tiktok_finalize.py decide`，不自动改成新项目。
-- [共享执行规则](../cocos-english-pack/remake-core/references/execution-policy.md)管理增量复验、视觉交接、最终 ZIP 和计时；[浏览器规则](../cocos-english-pack/remake-core/references/browser-testing-policy.md)管理 Ego Lite 测试与用户试玩的分工。所有读图由主 Agent 直接查看，OCR 只辅助定位。
-- 默认保持原玩法、原关卡、原声音和数值，不补关；用户明确要求新增玩法时另立范围，只验证实际新增部分。
+- 新中文源码运行 `run_skill.py start --input "<源码.zip或目录>" --work "<工作副本>" --route source` 解包，先交中文原版试玩再开工；已有工作副本先看只读计划，核对后加 `--apply`，见[开工调度](../cocos-english-pack/cocos-game-to-english/references/start-project.md)。缺 Python 或引擎按[环境准备](../cocos-english-pack/cocos-game-to-english/references/portable-environment.md)。
+- `docs/checks/workflow.json` 记录 `route`：从零制作用 `source`，已完成源码与同版 ZIP 用 `handoff`（`run_skill.py start --input "<工程>" --route handoff` 核身份并写 `docs/handoff-baseline.json`）。后者先核身份、复用有效记录，不重做中文原版。旧项目按 `tiktok_finalize.py decide` 判定标准件。
+- [共享执行规则](../cocos-english-pack/remake-core/references/execution-policy.md)管增量复验、视觉交接、最终 ZIP 与计时；[浏览器规则](../cocos-english-pack/remake-core/references/browser-testing-policy.md)管 Ego Lite 与用户试玩分工。读图由主 Agent 直接查看，OCR 只辅助定位。
+- 默认保留原玩法、关卡、声音和数值，不补关；用户明确要求新增玩法时另立范围并只验新增。
 
 ## 九项固定修改
 

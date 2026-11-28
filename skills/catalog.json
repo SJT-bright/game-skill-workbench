@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "createdAt": "2026-11-28T12:46:51.305Z",
-  "treeHash": "022e43a84e8fac0688846e3827d5b8eea05eb58172bb0836caddb31f98292501",
+  "createdAt": "2026-11-28T21:47:43.759Z",
+  "treeHash": "57a916db722008adce5f7f6b44781d4e6ebd7d9b26217f0d449fb962e1fbc274",
   "skills": [
     {
       "name": "chrome-mobile-testing",
@@ -2071,14 +2071,14 @@
     },
     {
       "name": "cocos-game-to-english",
-      "treeHash": "cff9a0b1b980804d55a14328691dc0fe922936332a1c48ca6d42a928c0634cd1",
-      "fileCount": 63,
-      "bytes": 40299,
+      "treeHash": "c7c22aecfdafaa99ebebfe49db26f451e3ccca8efd899d363379c9d32902736f",
+      "fileCount": 66,
+      "bytes": 41087,
       "files": [
         {
           "path": "SKILL.md",
-          "hash": "e124c0072f68bfa0dcdf4966db24151e1bddf4535c21e02649522ebe513037b1",
-          "size": 15054,
+          "hash": "5cafa5d52a924bf559b69d563fd7350af02088ab709cc66a3339cc01ab35ddff",
+          "size": 14609,
           "executable": false
         },
         {
@@ -2196,6 +2196,12 @@
           "executable": true
         },
         {
+          "path": "scripts/native_tt_scan.py",
+          "hash": "ff4271d4d1cec09336fae11d15b84502d60d0337a0838ca12d76143e6b0cf72f",
+          "size": 405,
+          "executable": true
+        },
+        {
           "path": "scripts/original_preview.py",
           "hash": "015ce3788d3b0662e000ec880b11882c55ad9f35c77a450ccdfc9d4b44bf66da",
           "size": 407,
@@ -2229,6 +2235,12 @@
           "path": "scripts/serve_preview.py",
           "hash": "63e30a50693ca5197458fe0b8481c006a341ab0afa27cc1bd83d60a629dbf7f8",
           "size": 404,
+          "executable": true
+        },
+        {
+          "path": "scripts/source_lang_platform_scan.py",
+          "hash": "b036eff6e42a00be82cd56b2e53ac2b34e646ccfd67f40b91e00a9062dff2aba",
+          "size": 416,
           "executable": true
         },
         {
@@ -2403,6 +2415,12 @@
           "path": "scripts/test_stage2_native_order.py",
           "hash": "adea21b14bf41d503cc08e151bd3d15e8d59a11e8eda29f7eeecdae3f09a2144",
           "size": 415,
+          "executable": true
+        },
+        {
+          "path": "scripts/test_stage2_no_repeat.py",
+          "hash": "a2802c33122a449fe1ed10e2657089bdb317f03f96b84d74b8e9669ca9d43d1c",
+          "size": 412,
           "executable": true
         },
         {

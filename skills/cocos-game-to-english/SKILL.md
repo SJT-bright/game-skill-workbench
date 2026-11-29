@@ -22,6 +22,8 @@ description: "把可运行的中文 Cocos 游戏英化，保留玩法、关卡�
 
 **美工阶段不停下汇报（ART-12）**：首轮美工到英文试玩之间只跑 `run_skill.py art-until-done --project <工程>`，按 `[EXACT_NEXT_COMMAND]` 修并复跑直至 `[ART_DONE]`，再走试玩入口；中途不汇报、不提问，只交通过美工检查的链接。见[美工入口](../cocos-english-pack/remake-art/SKILL.md)。
 
+**试玩链接遇阻直接修好再交（PREVIEW-03）**：提供或恢复试玩链接遇冷启动报错、鼠标或冒烟拦截，直接按[遇阻自修](../cocos-english-pack/remake-core/references/user-phone-preview.md#试玩链接遇阻直接修好再交)在工作副本修源码、重建同版再重跑门禁，不中途空手停下请用户确认；修通发链时再列阻碍与修复。
+
 ## 零主观判断执行铁律
 
 1. **首步运行自动驾驶状态机**：仅优化侧栏时执行上述专项。其余整款英化或交接收包后，第一条命令运行 `python <skills>/cocos-game-to-english/scripts/run_skill.py next "<目标路径>"`（别名 `status` / `autopilot`），自动锁定唯一路由（`source_fresh` / `source_in_progress` / `handoff` / `preview_or_package_only`）、阶段（`1`～`5`）、引擎路径与钱包策略；**严格执行 `[EXACT_NEXT_COMMAND]`，禁止跳步**。

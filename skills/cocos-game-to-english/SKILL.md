@@ -7,9 +7,9 @@ description: "把可运行的中文 Cocos 游戏英化，保留玩法、关卡�
 
 首轮英文试玩按[美工验收](../cocos-english-pack/remake-art/references/first-trial-art.md)实点本作入口、引导、广告与普通领取，核字效，修完已报问题再交链接。中文原版按阶段 1 先交。
 
-用户说“结合最新的skill优化这个游戏的侧栏”“优化侧栏”“整改侧边栏”，直接执行[侧栏优化专项](../cocos-english-pack/remake-core/references/tiktok-home-growth.md#侧栏优化专项)（含个人主页回访与桌面快捷方式两套引导的美术、接线、返修和实点验收；旧约定与旧回执仅供定位）。
+用户说“结合最新的skill优化这个游戏的侧栏”“优化侧栏”“整改侧边栏”，直接执行[侧栏优化专项](../cocos-english-pack/remake-core/references/tiktok-home-growth.md#侧栏优化专项)。这句话已包含个人主页回访和桌面快捷方式两套引导的美术制作、接线、返修和实点验收。已有游戏的旧约定和旧回执仅供定位问题。专项先走下述制作与实测入口，完成后按本次需求交付。
 
-用户说“出完工交接包”或交付外包完工游戏时，按[完工交接包](../cocos-english-pack/remake-core/references/completion-handoff.md)执行。正式交付 CLI 成功回执后自动汇总；单独补交直接用原回执与本次源码并核外层清单。
+用户说“出完工交接包”或交付外包完工游戏时，按[完工交接包](../cocos-english-pack/remake-core/references/completion-handoff.md)执行。正式交付 CLI 在成功回执后自动汇总。需要单独补交时，直接使用原回执和本次源码，交接前核对外层清单。
 
 
 # Cocos 游戏英化
@@ -26,10 +26,10 @@ description: "把可运行的中文 Cocos 游戏英化，保留玩法、关卡�
 
 ## 零主观判断执行铁律
 
-1. **首步运行自动驾驶状态机**：仅预览完工交接包或测试包直跑下方 `quick-preview`；仅优化侧栏执行上述专项。其余英化或交接修改，首条命令运行 `python <skills>/cocos-game-to-english/scripts/run_skill.py next "<目标路径>"`（别名 `status` / `autopilot`），锁定唯一路由（`source_fresh` / `source_in_progress` / `handoff` / `preview_or_package_only`）、阶段（`1`～`5`）、引擎与钱包策略；**严格执行 `[EXACT_NEXT_COMMAND]`，禁跳步**。
+1. **首步运行自动驾驶状态机**：仅优化侧栏时执行上述专项。其余整款英化或交接收包后，第一条命令运行 `python <skills>/cocos-game-to-english/scripts/run_skill.py next "<目标路径>"`（别名 `status` / `autopilot`），自动锁定唯一路由（`source_fresh` / `source_in_progress` / `handoff` / `preview_or_package_only`）、阶段（`1`～`5`）、引擎路径与钱包策略；**严格执行 `[EXACT_NEXT_COMMAND]`，禁止跳步**。
 2. **禁伪造证据、允许授权内最小兼容修补**：不在工程 `docs/`、`qa/` 手写一次性测试、改账本脚本或手拼 `known-issue-review.json` 指纹；审查包用 `run_skill.py build-review-bundle` 生成。遇已复现的命令失败或路径兼容问题，先核日志与配置，允许只读查阅并在授权范围内对独立候选做最小修补后复验，不降门槛。要求仅交 ZIP 时只改独立副本，不覆盖安装。
-3. **完工交接包秒开预览**：仅预览 `*_完工交接包.zip`、测试 `.zip`、含包目录或 `game.js` 目录时，直跑 `run_skill.py quick-preview "<路径>" --open` 秒出链接，免解源码与 Ego 代点；本地修改再跑 `next` 继承点击计划与账本。
-4. **接图前核 Native 能开局（不挡生图与看图）**：新中文工程第 1 阶段跑 `native-preflight`；未完成时美工照常生图并交 Gemini CLI（`visual_review_agy.py` 10 路并发，不可用切 Codex CLI）看图，禁本地 OCR、不自看，图留工作目录（`art-factory` 退出码 6），通过后原命令复跑接图。同一诊断 Native 核主包、分包、总包字节与触摸进关，同版沿用；第 3 阶段先 `web-mobile` 过中文与美工检查，再单次导出同版 ByteDance。
+3. **现成测试包一键预览**：仅预览现成 TikTok 测试 `.zip` 或 `game.js + game.json` 导出目录时，运行 `run_skill.py quick-preview "<路径>" --open`；交付前仍核同版构建、冷启动首屏、真实鼠标开局与代表玩法。
+4. **接图前核 Native 能开局（不挡生图与看图）**：新中文工程第 1 阶段跑 `native-preflight`；未完成时美工照常生图并交 Gemini（`visual_review_agy.py`）看图，不自己看图，图留工作目录（`art-factory` 退出码 6），通过后原命令复跑接图。同一诊断 Native 核主包、分包、总包字节与触摸进关，同版沿用；第 3 阶段先 `web-mobile` 过中文与美工检查，再单次导出同版 ByteDance。
 
 ## 开工与共用规则
 
@@ -37,7 +37,7 @@ description: "把可运行的中文 Cocos 游戏英化，保留玩法、关卡�
 
 - 新中文源码运行 `run_skill.py start --input "<源码.zip或目录>" --work "<工作副本>" --route source` 解包，先交中文原版试玩再开工；已有工作副本先看只读计划，核对后加 `--apply`，见[开工调度](../cocos-english-pack/cocos-game-to-english/references/start-project.md)。缺 Python 或引擎按[环境准备](../cocos-english-pack/cocos-game-to-english/references/portable-environment.md)。
 - `docs/checks/workflow.json` 记录 `route`：从零制作用 `source`，已完成源码与同版 ZIP 用 `handoff`（`run_skill.py start --input "<工程>" --route handoff` 核身份并写 `docs/handoff-baseline.json`）。后者先核身份、复用有效记录，不重做中文原版。旧项目按 `tiktok_finalize.py decide` 判定标准件。
-- [共享执行规则](../cocos-english-pack/remake-core/references/execution-policy.md)管增量复验、视觉交接、最终 ZIP 与计时；[浏览器规则](../cocos-english-pack/remake-core/references/browser-testing-policy.md)管 Ego Lite 与用户试玩分工。**禁本地 OCR 看图**，识字与验片统一走 Gemini CLI（10 路并发，不可用切 Codex CLI）。
+- [共享执行规则](../cocos-english-pack/remake-core/references/execution-policy.md)管增量复验、视觉交接、最终 ZIP 与计时；[浏览器规则](../cocos-english-pack/remake-core/references/browser-testing-policy.md)管 Ego Lite 与用户试玩分工。读图由主 Agent 直接查看，OCR 只辅助定位。
 - 默认保留原玩法、关卡、声音和数值，不补关；用户明确要求新增玩法时另立范围并只验新增。
 
 ## 九项固定修改

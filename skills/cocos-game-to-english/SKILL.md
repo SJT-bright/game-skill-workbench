@@ -26,9 +26,9 @@ description: "把可运行的中文 Cocos 游戏英化，保留玩法、关卡�
 
 ## 零主观判断执行铁律
 
-1. **首步运行自动驾驶状态机**：仅优化侧栏时执行上述专项。其余整款英化或交接收包后，第一条命令运行 `python <skills>/cocos-game-to-english/scripts/run_skill.py next "<目标路径>"`（别名 `status` / `autopilot`），自动锁定唯一路由（`source_fresh` / `source_in_progress` / `handoff` / `preview_or_package_only`）、阶段（`1`～`5`）、引擎路径与钱包策略；**严格执行 `[EXACT_NEXT_COMMAND]`，禁止跳步**。
+1. **首步运行自动驾驶状态机**：仅预览完工交接包或测试包直跑下方 `quick-preview`；仅优化侧栏执行上述专项。其余英化或交接修改，首条命令运行 `python <skills>/cocos-game-to-english/scripts/run_skill.py next "<目标路径>"`（别名 `status` / `autopilot`），锁定唯一路由（`source_fresh` / `source_in_progress` / `handoff` / `preview_or_package_only`）、阶段（`1`～`5`）、引擎与钱包策略；**严格执行 `[EXACT_NEXT_COMMAND]`，禁跳步**。
 2. **禁伪造证据、允许授权内最小兼容修补**：不在工程 `docs/`、`qa/` 手写一次性测试、改账本脚本或手拼 `known-issue-review.json` 指纹；审查包用 `run_skill.py build-review-bundle` 生成。遇已复现的命令失败或路径兼容问题，先核日志与配置，允许只读查阅并在授权范围内对独立候选做最小修补后复验，不降门槛。要求仅交 ZIP 时只改独立副本，不覆盖安装。
-3. **现成测试包一键预览**：仅预览现成 TikTok 测试 `.zip` 或 `game.js + game.json` 导出目录时，运行 `run_skill.py quick-preview "<路径>" --open`；交付前仍核同版构建、冷启动首屏、真实鼠标开局与代表玩法。
+3. **完工交接包秒开预览**：仅预览 `*_完工交接包.zip`、测试 `.zip`、含包目录或 `game.js` 目录时，直跑 `run_skill.py quick-preview "<路径>" --open` 秒出链接，免解源码与 Ego 代点；本地修改再跑 `next` 继承点击计划与账本。
 4. **接图前核 Native 能开局（不挡生图与看图）**：新中文工程第 1 阶段跑 `native-preflight`；未完成时美工照常生图并交 Gemini CLI（`visual_review_agy.py` 10 路并发，不可用切 Codex CLI）看图，禁本地 OCR、不自看，图留工作目录（`art-factory` 退出码 6），通过后原命令复跑接图。同一诊断 Native 核主包、分包、总包字节与触摸进关，同版沿用；第 3 阶段先 `web-mobile` 过中文与美工检查，再单次导出同版 ByteDance。
 
 ## 开工与共用规则

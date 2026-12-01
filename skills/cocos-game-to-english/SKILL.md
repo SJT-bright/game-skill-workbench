@@ -3,7 +3,7 @@ name: cocos-game-to-english
 description: "把可运行的中文 Cocos 游戏英化，保留玩法、关卡和画风。支持“结合最新的skill优化这个游戏的侧栏”，个人主页回访和桌面快捷方式先开三步图文引导，确认才跳转。先交中文原版试玩，完成适用制作与检查后交同版英文试玩及 H5 清单。接手源码和测试包时复用有效记录。口令“出完工交接包”汇总测试 ZIP、源码、回执与检查记录。"
 ---
 
-中文来源游戏在可编辑工作副本一开始（中文原版预览发现加载动画或首页出现即删，绝不留到翻译后再删，COPY-01/COPY-02）彻底清除原游戏的隐私/用户/服务协议、软著/著作权/版号、健康游戏忠告/适龄提示、加载卡顿提示及任何公告（含中英文译文、开屏弹窗、按钮、勾选框、专用图文资源和等待分支）。删除协议不得写入虚假同意状态，平台自身的授权接口按实际功能保留。
+中文来源游戏在可编辑工作副本一开始（原版预览见加载动画或首页即删，禁留到翻译后，COPY-01/COPY-02）彻底清除原游戏的隐私/用户/服务协议、软著/著作权/版号、健康游戏忠告/适龄提示、加载卡顿提示及任何公告（含中英文译文、开屏弹窗、按钮、勾选框、专用图文资源和等待分支）。删除协议不得写入虚假同意状态，平台自身的授权接口按实际功能保留。
 
 首轮英文试玩按[美工验收](../cocos-english-pack/remake-art/references/first-trial-art.md)实点本作入口、引导、广告与普通领取，核字效，修完已报问题再交链接。中文原版按阶段 1 先交。
 
@@ -18,7 +18,7 @@ description: "把可运行的中文 Cocos 游戏英化，保留玩法、关卡�
 
 先确定唯一来源和工作副本，再按五阶段确定性命令流执行。原工程、原始 ZIP、玩家存档和已有有效证据保留。整包版本与指纹以根目录 `distribution-manifest.json` 为准，各子包 `PROVENANCE.json` 核同版来源；历史见[版本历史](../cocos-english-pack/cocos-game-to-english/版本历史.md)。
 
-遇到授权范围内的故障，执行 Agent 按[自动返修](../cocos-english-pack/remake-core/references/execution-policy.md#当前任务中的自动返修)当轮修复复验并继续；失败输出中的重试命令在原因修正后执行。
+遇授权内故障，按[自动返修](../cocos-english-pack/remake-core/references/execution-policy.md#当前任务中的自动返修)当轮修复复验并继续；重试命令在原因修正后执行。
 
 **美工阶段不停下汇报（ART-12）**：首轮美工到英文试玩之间只跑 `run_skill.py art-until-done --project <工程>`，按 `[EXACT_NEXT_COMMAND]` 修并复跑直至 `[ART_DONE]`，再走试玩入口；中途不汇报、不提问，只交通过美工检查的链接。见[美工入口](../cocos-english-pack/remake-art/SKILL.md)。
 
@@ -37,7 +37,7 @@ description: "把可运行的中文 Cocos 游戏英化，保留玩法、关卡�
 
 - 新中文源码运行 `run_skill.py start --input "<源码.zip或目录>" --work "<工作副本>" --route source` 解包，先交中文原版试玩再开工；已有工作副本先看只读计划，核对后加 `--apply`，见[开工调度](../cocos-english-pack/cocos-game-to-english/references/start-project.md)。缺 Python 或引擎按[环境准备](../cocos-english-pack/cocos-game-to-english/references/portable-environment.md)。
 - `docs/checks/workflow.json` 记录 `route`：从零制作用 `source`，已完成源码与同版 ZIP 用 `handoff`（`run_skill.py start --input "<工程>" --route handoff` 核身份并写 `docs/handoff-baseline.json`）。后者先核身份、复用有效记录，不重做中文原版。旧项目按 `tiktok_finalize.py decide` 判定标准件。
-- [共享执行规则](../cocos-english-pack/remake-core/references/execution-policy.md)管增量复验、视觉交接、最终 ZIP 与计时；[浏览器规则](../cocos-english-pack/remake-core/references/browser-testing-policy.md)管 Ego Lite 与用户试玩分工。**禁本地 OCR 看图**，识字与验片经 `vision_gateway.py` 走 Gemini CLI（10 路并发，不可用切 Codex CLI）。
+- [共享执行规则](../cocos-english-pack/remake-core/references/execution-policy.md)管增量复验、视觉交接、最终 ZIP 与计时；[浏览器规则](../cocos-english-pack/remake-core/references/browser-testing-policy.md)管 Ego 与试玩（禁非空 `keep`/`handOff` 留窗，临时脚本走 `run_skill.py ego-run`，完必关本轮空间并核消失，CHECK-09）。**禁本地 OCR 看图**，识字与验片经 `vision_gateway.py` 走 Gemini CLI（10 路并发，不可用切 Codex CLI）。
 - 默认保留原玩法、关卡、声音和数值，不补关；用户明确要求新增玩法时另立范围并只验新增。
 
 ## 九项固定修改
@@ -58,7 +58,7 @@ description: "把可运行的中文 Cocos 游戏英化，保留玩法、关卡�
 
 ## 五阶段
 
-中途问检查进度走 `run_skill.py status <工程>`，逐项给标题、原结果与待处理项，再沿当前执行继续。启动或运行时复测按[原账本的逐项计划](../cocos-english-pack/remake-core/references/incremental-checks.md#浏览器与制作写包使用相同计划)，修正 `scope_required` 指出的实际依赖后再续跑。首轮总审只建立一次实际覆盖，失败后接续已有记录，按真实依赖补对应项。每次给正式试玩时同时写明首轮美工的结果或未覆盖范围，链接生成速度不作为通过依据。
+中途问进度走 `run_skill.py status <工程>`，逐项给标题、原结果与待处理项后继续。启动或运行时复测按[原账本的逐项计划](../cocos-english-pack/remake-core/references/incremental-checks.md#浏览器与制作写包使用相同计划)，修正 `scope_required` 指出的实际依赖后再续跑。首轮总审只建立一次实际覆盖，失败后接续已有记录，按真实依赖补对应项。每次交正式试玩写明首轮美工结果或未覆盖范围，出链速度不做通过依据。
 
 | 阶段 | 现在做什么 | 细节 |
 |---|---|---|
@@ -86,4 +86,4 @@ description: "把可运行的中文 Cocos 游戏英化，保留玩法、关卡�
 - 用户试玩交接：[真实鼠标检查](../cocos-english-pack/remake-core/references/real-mouse-preview.md)。中文原版、英文试玩、重开和最终交接都保留真实鼠标开局及代表操作门禁；由试玩入口执行本次观察，不另外手动重复跑一遍鼠标门禁。
 - 反馈与交付：[返工交付](../cocos-english-pack/remake-core/references/returned-art-delivery.md)、[人工画面清单](../cocos-english-pack/remake-core/references/manual-visual-review.md)、[同页 H5](../cocos-english-pack/cocos-game-to-english/references/playtest-h5.md)。
 - 计时与协作：[阶段与节点计时](../cocos-english-pack/cocos-game-to-english/references/phase-timing.md)、[并行分工](../cocos-english-pack/cocos-game-to-english/references/parallel-production.md)、[源工程排雷与单通道极速流水线](../cocos-english-pack/cocos-game-to-english/references/raw-game-conflict-shield.md)。美工工厂与广告生图共用同一整机锁，默认和上限为 15；主线程统一构建和交接，任务少时不用子 Agent。
-- 第一轮美工必读[美工首轮：先出一张沿用原画风的优化主页图](../cocos-english-pack/cocos-game-to-english/references/art-first-round.md)；用户要求重设计时也读它。未用板块、历史事故和维护测试不作为每个游戏的必读材料。
+- 第一轮美工必读[美工首轮：先出一张沿用原画风的优化主页图](../cocos-english-pack/cocos-game-to-english/references/art-first-round.md)；用户要求重设计时也读它。未用板块、历史事故与维护测试非必读。

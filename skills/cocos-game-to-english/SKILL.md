@@ -29,7 +29,7 @@ description: "把可运行的中文 Cocos 游戏英化，保留玩法、关卡�
 1. **首步运行自动驾驶状态机**：仅预览完工交接包或测试包直跑下方 `quick-preview`；仅优化侧栏执行上述专项。其余英化或交接修改，首条命令运行 `python <skills>/cocos-game-to-english/scripts/run_skill.py next "<目标路径>"`（别名 `status` / `autopilot`），锁定唯一路由（`source_fresh` / `source_in_progress` / `handoff` / `preview_or_package_only`）、阶段（`1`～`5`）、引擎与钱包策略；**严格执行 `[EXACT_NEXT_COMMAND]`，禁跳步**。
 2. **禁伪造证据、允许授权内最小兼容修补**：不在工程 `docs/`、`qa/` 手写一次性测试、改账本脚本或手拼 `known-issue-review.json` 指纹；审查包用 `run_skill.py build-review-bundle` 生成。遇已复现的命令失败或路径兼容问题，先核日志与配置，允许只读查阅并在授权范围内对独立候选做最小修补后复验，不降门槛。要求仅交 ZIP 时只改独立副本，不覆盖安装。
 3. **完工交接包真机同效预览**：仅预览 `*_完工交接包.zip`、测试 `.zip`、含包或 `game.js` 目录时，直跑 `run_skill.py quick-preview "<路径>" --open`，自动验包体、大小写与约 5 秒冷启动首屏，免拆源码逆向 `mouse-plan`；本地修改跑 `next` 继承计划与账本。
-4. **接图前核 Native 能开局（不挡生图与看图）**：新中文工程第 1 阶段跑 `native-preflight`；未完成时美工照常生图并交 Gemini CLI（`visual_review_agy.py` 10 路并发，不可用切 Codex CLI）看图，禁本地 OCR、不自看，图留工作目录（`art-factory` 退出码 6），通过后原命令复跑接图。同一诊断 Native 核主包、分包、总包字节与触摸进关，同版沿用；第 3 阶段先 `web-mobile` 过中文与美工检查，再单次导出同版 ByteDance。
+4. **接图前核 Native 能开局（不挡生图与看图）**：新中文工程第 1 阶段跑 `native-preflight`；未完成时美工照常生图并经同源网关看图（禁本地 OCR；无 CLI 出核对码板交宿主看图退 7），图留工作目录（`art-factory` 退出码 6），通过后原命令复跑接图。同一诊断 Native 核主包、分包、总包字节与触摸进关，同版沿用；第 3 阶段先 `web-mobile` 过中文与美工检查，再单次导出同版 ByteDance。
 
 ## 开工与共用规则
 
@@ -37,7 +37,7 @@ description: "把可运行的中文 Cocos 游戏英化，保留玩法、关卡�
 
 - 新中文源码运行 `run_skill.py start --input "<源码.zip或目录>" --work "<工作副本>" --route source` 解包，先交中文原版试玩再开工；已有工作副本先看只读计划，核对后加 `--apply`，见[开工调度](../cocos-english-pack/cocos-game-to-english/references/start-project.md)。缺 Python 或引擎按[环境准备](../cocos-english-pack/cocos-game-to-english/references/portable-environment.md)。
 - `docs/checks/workflow.json` 记录 `route`：从零制作用 `source`，已完成源码与同版 ZIP 用 `handoff`（`run_skill.py start --input "<工程>" --route handoff` 核身份并写 `docs/handoff-baseline.json`）。后者先核身份、复用有效记录，不重做中文原版。旧项目按 `tiktok_finalize.py decide` 判定标准件。
-- [共享执行规则](../cocos-english-pack/remake-core/references/execution-policy.md)管增量复验、视觉交接、最终 ZIP 与计时；[浏览器规则](../cocos-english-pack/remake-core/references/browser-testing-policy.md)管 Ego 与试玩（禁非空 `keep`/`handOff` 留窗，临时脚本走 `run_skill.py ego-run`，完必关本轮空间并核消失，CHECK-09）。**禁本地 OCR 看图**，识字与验片经 `vision_gateway.py` 走 Gemini CLI（10 路并发，不可用切 Codex CLI）。
+- [共享执行规则](../cocos-english-pack/remake-core/references/execution-policy.md)管增量复验、视觉交接、最终 ZIP 与计时；[浏览器规则](../cocos-english-pack/remake-core/references/browser-testing-policy.md)管 Ego 与试玩（禁非空 `keep`/`handOff` 留窗，临时脚本走 `run_skill.py ego-run`，完必关本轮空间并核消失，CHECK-09）。**禁本地 OCR 看图**，识字与验片经 `vision_gateway.py` 按宿主同源优先或双盲核对码原生看图（ART-25）。
 - 默认保留原玩法、关卡、声音和数值，不补关；用户明确要求新增玩法时另立范围并只验新增。
 
 ## 九项固定修改

@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "createdAt": "2026-12-02T10:50:04.665Z",
-  "treeHash": "023dd7412cf8eddf3f45518fa29f7b33618bc01c465f52f24970b44f0d25f344",
+  "createdAt": "2026-12-02T19:50:36.783Z",
+  "treeHash": "aea394cffd9044274c3042406331351669f914d2e8016d1dced42e37ba4aef84",
   "skills": [
     {
       "name": "chrome-mobile-testing",
@@ -2071,14 +2071,14 @@
     },
     {
       "name": "cocos-game-to-english",
-      "treeHash": "77278a3838a51484f103885a49515172de231f9ff2bf369fe6a003dbe340a58c",
-      "fileCount": 66,
-      "bytes": 41543,
+      "treeHash": "0a03ec03cd74b885f6b494494e22c9a91e3390f8ed734bee87a8b9bb0afc1d37",
+      "fileCount": 68,
+      "bytes": 42528,
       "files": [
         {
           "path": "SKILL.md",
-          "hash": "292aaf780738d65a3846d9144ef52d5a96d64d7676ecd9579ce1d6501b348780",
-          "size": 15065,
+          "hash": "fd4777f5262443dd8277072f9ddb272bc03da40493157e7faf8f67723933ad32",
+          "size": 15223,
           "executable": false
         },
         {
@@ -2121,6 +2121,12 @@
           "path": "scripts/chinese_audit.py",
           "hash": "c1eac9943599b02910d2659b2367ced37a4f5d6b0c858b103d0cfe18af3a9655",
           "size": 404,
+          "executable": true
+        },
+        {
+          "path": "scripts/composite_web_scope.py",
+          "hash": "048fed08e8c53e0b53e8360287ceb2852c308b28b7f17cab90b23b44135f4eac",
+          "size": 410,
           "executable": true
         },
         {
@@ -2289,6 +2295,12 @@
           "path": "scripts/test_chinese_audit_sheet_binding.py",
           "hash": "9838c365f1a68372d01926f2dd6d73c22195138f69316bf4b1576089bbf563bd",
           "size": 423,
+          "executable": true
+        },
+        {
+          "path": "scripts/test_composite_web_preview.py",
+          "hash": "8ff4b22a459b404a420d2a1ce72aafcb5d3c6999864bf908de0072ceb68fd175",
+          "size": 417,
           "executable": true
         },
         {

@@ -29,6 +29,8 @@ description: "把可运行的中文 Cocos 游戏英化，保留玩法、关卡�
 
 ## 开工与共用规则
 
+融合型小游戏实际超额时默认[保画质先给本机英文试玩](../cocos-english-pack/cocos-game-to-english/references/composite-web-first.md)。
+
 首页先按[双入口接线](../cocos-english-pack/remake-core/references/tiktok-home-growth.md#首页设计时接好两个平台入口)接通 PROFILE 与 SHORTCUT；首个集成 Native 包实点验证任务 SDK 晚到后的两条路径，零请求、错调或重复直接修、重建、复测。
 
 - 新中文源码运行 `run_skill.py start --input "<源码.zip或目录>" --work "<工作副本>" --route source` 解包，先交中文原版试玩再开工；已有工作副本先看只读计划，核对后加 `--apply`，见[开工调度](../cocos-english-pack/cocos-game-to-english/references/start-project.md)。缺 Python 或引擎按[环境准备](../cocos-english-pack/cocos-game-to-english/references/portable-environment.md)。

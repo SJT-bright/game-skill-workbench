@@ -1,6 +1,6 @@
 ---
 name: cocos-game-to-english
-description: "把可运行的中文 Cocos 游戏英化，保留玩法、关卡和画风。支持“结合最新的skill优化这个游戏的侧栏”，个人主页回访和桌面快捷方式先开三步图文引导，确认才跳转。先交中文原版试玩，完成适用制作与检查后交同版英文试玩及 H5 清单。接手源码和测试包时复用有效记录。口令“出完工交接包”汇总测试 ZIP、源码、回执与检查记录。"
+description: "把可运行的中文 Cocos 游戏英化，保留玩法、关卡和画风。支持“结合最新的skill优化这个游戏的侧栏”，个人主页回访和桌面快捷方式先开三步图文引导，确认才跳转。先交中文原版试玩，完成适用制作与检查后交同版英文试玩及 H5 清单。接手源码和测试包时复用有效记录。【总管本机专享版】最终交付一律只出 TikTok 测试包与同版预览，禁产完工交接包。"
 ---
 
 中文来源游戏在可编辑工作副本一开始（原版预览见加载动画或首页即删，禁留到翻译后，COPY-01/COPY-02）彻底清除原游戏的隐私/用户/服务协议、软著/著作权/版号、健康游戏忠告/适龄提示、加载卡顿提示及任何公告（含中英文译文、开屏弹窗、按钮、勾选框、专用图文资源和等待分支）。删除协议不得写入虚假同意状态，平台自身的授权接口按实际功能保留。
@@ -9,12 +9,12 @@ description: "把可运行的中文 Cocos 游戏英化，保留玩法、关卡�
 
 用户说“结合最新的skill优化这个游戏的侧栏”“优化侧栏”“整改侧边栏”，直接执行[侧栏优化专项](../cocos-english-pack/remake-core/references/tiktok-home-growth.md#侧栏优化专项)（含个人主页回访与桌面快捷方式两套引导的美术、接线、返修和实点验收；旧约定与旧回执仅供定位）。
 
-用户说“出完工交接包”或交付外包完工游戏时，按[完工交接包](../cocos-english-pack/remake-core/references/completion-handoff.md)执行。正式交付 CLI 成功回执后自动汇总；单独补交直接用原回执与本次源码并核外层清单。
+**总管本机专享版交付铁律**：本机只收不产完工交接包，最终交付一律只产出 TikTok 测试包（`*_TikTok_vN.zip`）与同版预览（`prepare_delivery.py` 自动跳过完工交接包），严禁生成或询问 `*_完工交接包.zip`；验收外包发来的交接包走 `cocos-skill-director`。
 
 
 # Cocos 游戏英化
 
-**反重力（Antigravity）与 Codex 双端全流程零停顿铁律（ART-12）**：本 Skill 仅适配反重力与 Codex 双端（完全排除 Cursor）。从第 1 阶段盘点到第 5 阶段最终出包，**除第 3 阶段（及第 4 阶段返修后）交出通过全部门禁的正式英文试玩链接时停下等待反馈外，其余任何时刻严禁中途停下、禁发阶段进度汇报、禁停下反问选择题、禁遇错停工把报错抛给用户**！首轮美工必跑 `run_skill.py art-until-done --project <工程>` 直至 `[ART_DONE]`（见[美工入口](../cocos-english-pack/remake-art/SKILL.md)）；遇任何编译、分包、代码、美工或回归阻碍，按[自动返修](../cocos-english-pack/remake-core/references/execution-policy.md#当前任务中的自动返修)在工作副本直接定位修复复验后继续。
+**反重力（Antigravity）与 Codex 全流程零停顿铁律（ART-12）**：仅适配反重力与 Codex（排除 Cursor）。阶段 1 至 5 **除阶段 3/4 交出过门禁的正式英文试玩链接等反馈外，严禁中途停下、发阶段汇报、停下反问或抛错停工**！首轮美工必跑 `run_skill.py art-until-done --project <工程>` 直至 `[ART_DONE]`（见[美工入口](../cocos-english-pack/remake-art/SKILL.md)）；遇任何编译、分包、代码、美工或回归阻碍，按[自动返修](../cocos-english-pack/remake-core/references/execution-policy.md#当前任务中的自动返修)在工作副本直接定位修复复验后继续。
 
 开工用 `run_skill.py kickoff record` 直记选择（按本轮原话记；未点名可选项直记缺省保持现状，禁停下提问）。失败续玩与结算双倍可选，缺省不新增，见[英化广告与经济](../cocos-english-pack/cocos-game-to-english/references/english-ad-integration.md)。先定唯一来源与工作副本，保留原工程、原 ZIP、存档与有效证据。版本以根目录 `distribution-manifest.json` 为准，子包 `PROVENANCE.json` 核同版；历史见[版本历史](../cocos-english-pack/cocos-game-to-english/版本历史.md)。
 
@@ -36,7 +36,7 @@ description: "把可运行的中文 Cocos 游戏英化，保留玩法、关卡�
 - 新中文源码运行 `run_skill.py start --input "<源码.zip或目录>" --work "<工作副本>" --route source` 解包，先交中文原版试玩再开工；已有工作副本先看只读计划，核对后加 `--apply`，见[开工调度](../cocos-english-pack/cocos-game-to-english/references/start-project.md)。缺 Python 或引擎按[环境准备](../cocos-english-pack/cocos-game-to-english/references/portable-environment.md)。
 - `docs/checks/workflow.json` 记录 `route`：从零制作用 `source`，已完成源码与同版 ZIP 用 `handoff`（`run_skill.py start --input "<工程>" --route handoff` 核身份并写 `docs/handoff-baseline.json`）。后者先核身份、复用有效记录，不重做中文原版。旧项目按 `tiktok_finalize.py decide` 判定标准件。
 - [共享执行规则](../cocos-english-pack/remake-core/references/execution-policy.md)管增量复验、视觉交接、最终 ZIP 与计时；[浏览器规则](../cocos-english-pack/remake-core/references/browser-testing-policy.md)管 Ego 与试玩（禁非空 `keep`/`handOff` 留窗，临时脚本走 `run_skill.py ego-run`，完必关本轮空间并核消失，CHECK-09）。**禁本地 OCR 看图**，识字与验片经 `vision_gateway.py` 按宿主同源优先或双盲核对码原生看图（ART-25）。
-- 默认保留原玩法、关卡、声音和数值，不补关；用户明确要求新增玩法时另立范围并只验新增。
+- 默认保留原玩法、原关数据、声音和数值，不补关；阶段 1 必判关卡模式：无尽或原生已无限循环的不动，仅有限关卡在取关入口补后半段尾循环（见[制作范围](../cocos-english-pack/cocos-game-to-english/references/scope-and-fixed-work.md)）。用户明确要求新增玩法时另立范围并只验新增。
 
 ## 九项固定修改
 
@@ -60,7 +60,7 @@ description: "把可运行的中文 Cocos 游戏英化，保留玩法、关卡�
 
 | 阶段 | 现在做什么 | 细节 |
 |---|---|---|
-| 1 盘点 | 跑 `run_skill.py next` 锁定路由并安全接收原版。新中文工程先构建或沿用原始 Web，实际开局并后台保活中文原版手机试玩服务（写入记录，随正式英文试玩同条附上对照），不等回复、不结束回合，按本轮原话直记 `kickoff record` 后立即继续做开工准备和内部 Native 首页与进关验证。列中文素材、实际页面、平台、存档、声音与奖励待办。 | [盘点与原版试玩](../cocos-english-pack/cocos-game-to-english/references/workflow-stage-1.md) |
+| 1 盘点 | 跑 `run_skill.py next` 锁定路由并安全接收原版。新中文工程先构建或沿用原始 Web，实际开局并后台保活中文原版手机试玩服务（写入记录，随正式英文试玩同条附上对照），不等回复，按本轮原话直记 `kickoff record` 后继续开工准备与内部 Native 首页进关验证。列中文素材、实际页面、平台、存档、声音与奖励待办。 | [盘点与原版试玩](../cocos-english-pack/cocos-game-to-english/references/workflow-stage-1.md) |
 | 2 修改 | 完成九项固定修改。先定英文内框、字符集、显示槽和共享用途，首件接真实页面确认后再批量生成；改完跑 `run_skill.py stage2` 单写者静态排雷与接图闭环。 | [制作与接入](../cocos-english-pack/cocos-game-to-english/references/workflow-stage-2.md) |
 | 3 英文试玩 | 先构建 `web-mobile`，合并完成本轮美工并通过中文专项、完整美工总审与真实页面复核，再单次构建同版 Native；核实启动、输入和候选身份后交第一个正式同版试玩＋H5 清单。 | [候选与试玩](../cocos-english-pack/cocos-game-to-english/references/workflow-stage-3.md) |
 | 4 反馈 | 同批反馈一次改完，按单端 Web 复验后再补同版 Native；只补变化影响的页面与检查。新链接绑定新候选；同事交接或已交付局部返工按增量基线处理。 | [反馈与返工](../cocos-english-pack/cocos-game-to-english/references/workflow-stage-4.md) |

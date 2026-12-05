@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "createdAt": "2026-12-05T07:25:39.224Z",
-  "treeHash": "0944e89c6d2f9196e36a1fc2336f2f52802ff8881506f53ee89e5ca51b21ba51",
+  "createdAt": "2026-12-05T16:26:24.787Z",
+  "treeHash": "02de1219ed6eac6304aecf6f9692ce60ff17ba285a2e16eb474e703d6e84e35d",
   "skills": [
     {
       "name": "chrome-mobile-testing",
@@ -2071,14 +2071,14 @@
     },
     {
       "name": "cocos-game-to-english",
-      "treeHash": "788bf30f1f96f3d8904ab1721d66c7fbc7e262d2ac747595cf5ce435c98c3dc2",
-      "fileCount": 68,
-      "bytes": 42543,
+      "treeHash": "1e0bd6e5014a504073f646a0fbb8c25826659d961fc115b92c88c4442d2bb4a8",
+      "fileCount": 37,
+      "bytes": 29563,
       "files": [
         {
           "path": "SKILL.md",
-          "hash": "80b62be2e39172900ed418b670cbfc1fb116acde8e684597c015365c92b357f0",
-          "size": 15238,
+          "hash": "fbaded8a8e335624d631e8f46c25ba53dd256761fadd52d47956c9b0806989bb",
+          "size": 15128,
           "executable": false
         },
         {
@@ -2268,195 +2268,9 @@
           "executable": true
         },
         {
-          "path": "scripts/test_art_prompt_context.py",
-          "hash": "30d2a8549b51c8fcd827c5918d7136b6c2300166328647b9b2641fc7adc9c2ef",
-          "size": 414,
-          "executable": true
-        },
-        {
-          "path": "scripts/test_art_resource_advice.py",
-          "hash": "516bdb01a7c9ab3e4e93cd5e5c840cf6ce7ea271e8322317c8f5998fcdd2f5e0",
-          "size": 415,
-          "executable": true
-        },
-        {
-          "path": "scripts/test_art_review_entrypoints.py",
-          "hash": "0e1c07819bc487dbdab05be40e9558bda9e94ae251ba04ae9831e6c9c70c808d",
-          "size": 418,
-          "executable": true
-        },
-        {
-          "path": "scripts/test_art_workflow.py",
-          "hash": "a9eebed6790dee8a1ba3c4b72c4f1011616f03d238acb458075a864c01e755eb",
-          "size": 408,
-          "executable": true
-        },
-        {
-          "path": "scripts/test_chinese_audit_sheet_binding.py",
-          "hash": "9838c365f1a68372d01926f2dd6d73c22195138f69316bf4b1576089bbf563bd",
-          "size": 423,
-          "executable": true
-        },
-        {
-          "path": "scripts/test_composite_web_preview.py",
-          "hash": "8ff4b22a459b404a420d2a1ce72aafcb5d3c6999864bf908de0072ceb68fd175",
-          "size": 417,
-          "executable": true
-        },
-        {
-          "path": "scripts/test_creator244_build_flags.py",
-          "hash": "7210e001ef2954f23762204d0d1992d3cc5e93eea4839b4e06b9ffd7565ea4ec",
-          "size": 418,
-          "executable": true
-        },
-        {
-          "path": "scripts/test_creator30_build_inputs.py",
-          "hash": "086ac662caa01e985250f6577930c4a88c62db219440a5cfe0c10a14cb22f2a7",
-          "size": 418,
-          "executable": true
-        },
-        {
-          "path": "scripts/test_entry_consistency.py",
-          "hash": "be39615a1be5477433183c556cb67913743e4927a42b62c8940b4b25263ba929",
-          "size": 413,
-          "executable": true
-        },
-        {
-          "path": "scripts/test_final_phase_boundary.py",
-          "hash": "50843472e94ba8791f439a13d78c1e71b7447907b193e310322ffd72d77a6ee8",
-          "size": 416,
-          "executable": true
-        },
-        {
-          "path": "scripts/test_garbled_names.py",
-          "hash": "2453f708a4cff644cf5bb2a49825e42d29c0dbdf635470fa66818553577707b0",
-          "size": 409,
-          "executable": true
-        },
-        {
-          "path": "scripts/test_kickoff_decisions.py",
-          "hash": "f9b1b3ee8e7bf85db9a13e2b4b80598c7fe6805dc39de8af7b29e4c70a0c2ee9",
-          "size": 413,
-          "executable": true
-        },
-        {
-          "path": "scripts/test_label_value_paths.py",
-          "hash": "c949581b238fec7b4b2e55a2ea54f4184ab5e3d4978b4d9e3b725c20fd4b7e85",
-          "size": 413,
-          "executable": true
-        },
-        {
-          "path": "scripts/test_machine_editor_route.py",
-          "hash": "c1e849c3a6b38d18f08bc8242500129be0f6265329f9ab02b817ef9a2565ecab",
-          "size": 416,
-          "executable": true
-        },
-        {
-          "path": "scripts/test_native_art_only_changes.py",
-          "hash": "01a814d2254abcc8d30c6665e2f5512a26c6b5ecf06a86242f4c041f1f971ca6",
-          "size": 419,
-          "executable": true
-        },
-        {
-          "path": "scripts/test_native_build_output_mode.py",
-          "hash": "d01168c756ebc304059e6922ef7d5cde45c5da3a45aee0ed71ef36ff4af71db7",
-          "size": 420,
-          "executable": true
-        },
-        {
-          "path": "scripts/test_native_build_progress_timeout.py",
-          "hash": "851fdf1d7c9b2f3db568250e26acc0833d27fad07b387d16a0c850ef8e2a64bc",
-          "size": 425,
-          "executable": true
-        },
-        {
-          "path": "scripts/test_native_preflight.py",
-          "hash": "a40accaad831a60cb350cf29ddf58a9eeb33c27d87ca16c5ebdd0ae24d406041",
-          "size": 412,
-          "executable": true
-        },
-        {
-          "path": "scripts/test_native_source_advisory.py",
-          "hash": "ea2f0438e75915b7160db3d5ec3a1eb8e795c29d7f36dceb6183a5677f7c599b",
-          "size": 418,
-          "executable": true
-        },
-        {
-          "path": "scripts/test_package_budget.py",
-          "hash": "1256b1acadf3f9c43975ade1184c545fcd5f5de2f37f93dfff0d6096b6ea4209",
-          "size": 410,
-          "executable": true
-        },
-        {
-          "path": "scripts/test_rsi_preview_identity.py",
-          "hash": "0684c1d82817902968640722b4ac644a7f91aa8952ccdc6c467999f40a844174",
-          "size": 416,
-          "executable": true
-        },
-        {
-          "path": "scripts/test_rsi_production.py",
-          "hash": "30a2bc09de66b0db8f2bef353148e02412b2e611e07b61ac5352c16e266f3681",
-          "size": 410,
-          "executable": true
-        },
-        {
           "path": "scripts/test_rsi_routing.py",
           "hash": "a68fbc0d43f06a957b11c649e8deaead7c23b11b490c4250e320507b24561d25",
           "size": 407,
-          "executable": true
-        },
-        {
-          "path": "scripts/test_rsi_stage5.py",
-          "hash": "91b1b99efc6325b4ab688786cf0e2f1c0033eff709be050dbbff43f3ce869cab",
-          "size": 406,
-          "executable": true
-        },
-        {
-          "path": "scripts/test_stage2_art_boundary.py",
-          "hash": "8e40b35c003ca5eae753b48f6e4696a4da056d2569d6a8017bfdb2da71fd0dcd",
-          "size": 415,
-          "executable": true
-        },
-        {
-          "path": "scripts/test_stage2_environment_gap.py",
-          "hash": "e4f7b8533c71fccd0f25a3b1966e21e25d3109e57b5b952169d539e51c3b4653",
-          "size": 418,
-          "executable": true
-        },
-        {
-          "path": "scripts/test_stage2_native_order.py",
-          "hash": "adea21b14bf41d503cc08e151bd3d15e8d59a11e8eda29f7eeecdae3f09a2144",
-          "size": 415,
-          "executable": true
-        },
-        {
-          "path": "scripts/test_stage2_no_repeat.py",
-          "hash": "a2802c33122a449fe1ed10e2657089bdb317f03f96b84d74b8e9669ca9d43d1c",
-          "size": 412,
-          "executable": true
-        },
-        {
-          "path": "scripts/test_start_project_inputs.py",
-          "hash": "6bbe95d0473b6fa1d0a22a0aa6437943bfd7dfa4de3a06d1ee643aa5e3dd4f49",
-          "size": 416,
-          "executable": true
-        },
-        {
-          "path": "scripts/test_ui_clipping_guard.py",
-          "hash": "2dee91eff822060d9f4124d9258de5c8ead9df8d8e2192102c216dc4df3d1c8a",
-          "size": 413,
-          "executable": true
-        },
-        {
-          "path": "scripts/test_web_settings_identity.py",
-          "hash": "0d839e0ac1c8e09379686da2f40edbc939f1db28e5489959b75558c1add5f8ff",
-          "size": 417,
-          "executable": true
-        },
-        {
-          "path": "scripts/test_zip_encoding_boundary.py",
-          "hash": "0b8456d9b39177af0fded9576cbbf3e3481d24d671b548a782c0e77374031674",
-          "size": 417,
           "executable": true
         },
         {

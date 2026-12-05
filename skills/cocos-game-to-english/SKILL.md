@@ -14,18 +14,16 @@ description: "把可运行的中文 Cocos 游戏英化，保留玩法、关卡�
 
 # Cocos 游戏英化
 
-**反重力（Antigravity）与 Codex 全流程零停顿铁律（ART-12）**：仅适配反重力与 Codex（排除 Cursor）。阶段 1 至 5 **除阶段 3/4 交出过门禁的正式英文试玩链接等反馈外，严禁中途停下、发阶段汇报、停下反问或抛错停工**！首轮美工必跑 `run_skill.py art-until-done --project <工程>` 直至 `[ART_DONE]`（见[美工入口](../cocos-english-pack/remake-art/SKILL.md)）；遇任何编译、分包、代码、美工或回归阻碍，按[自动返修](../cocos-english-pack/remake-core/references/execution-policy.md#当前任务中的自动返修)在工作副本直接定位修复复验后继续。
+仅适配反重力（Antigravity）与 Codex（排除 Cursor）。阶段 1 至 5 除阶段 3/4 交出过门禁的正式英文试玩链接等反馈外，不中途停下、不发阶段汇报、不反问停工（ART-12）。首轮美工必跑 `run_skill.py art-until-done --project <工程>` 直至 `[ART_DONE]`（见[美工入口](../cocos-english-pack/remake-art/SKILL.md)）；编译、分包、代码、美工或回归受阻直接按[自动返修](../cocos-english-pack/remake-core/references/execution-policy.md#当前任务中的自动返修)在工作副本修复复验；试玩链接受阻按[遇阻自修](../cocos-english-pack/remake-core/references/user-phone-preview.md#试玩链接遇阻直接修好再交)修源码重建复验，不中途空手停下，修通发本机软件内链接，严禁打开外部 Google Chrome（PREVIEW-03/04）。
 
-开工用 `run_skill.py kickoff record` 直记选择（按本轮原话记；未点名可选项直记缺省保持现状，禁停下提问）。失败续玩与结算双倍可选，缺省不新增，见[英化广告与经济](../cocos-english-pack/cocos-game-to-english/references/english-ad-integration.md)。先定唯一来源与工作副本，保留原工程、原 ZIP、存档与有效证据。版本以根目录 `distribution-manifest.json` 为准，子包 `PROVENANCE.json` 核同版；历史见[版本历史](../cocos-english-pack/cocos-game-to-english/版本历史.md)。
+开工用 `run_skill.py kickoff record` 按本轮原话直记选择，未点名可选项直记缺省保持现状。失败续玩与结算双倍可选，缺省不新增，见[英化广告与经济](../cocos-english-pack/cocos-game-to-english/references/english-ad-integration.md)。先定唯一来源与工作副本，保留原工程、原 ZIP、存档与有效证据。版本以根目录 `distribution-manifest.json` 为准，子包 `PROVENANCE.json` 核同版；历史见[版本历史](../cocos-english-pack/cocos-game-to-english/版本历史.md)。
 
-**试玩链接遇阻直接修好再交（PREVIEW-03/04）**：给试玩链接遇拦截直接按[遇阻自修](../cocos-english-pack/remake-core/references/user-phone-preview.md#试玩链接遇阻直接修好再交)在副本修源码重建复验，不中途空手停下，修通发链；只给本机链接在软件内预览，严禁打开外部 Google Chrome。
+## 执行与防连坐路由
 
-## 零主观判断执行铁律
-
-1. **首步运行自动驾驶状态机**：仅预览包直跑 `quick-preview`；仅改侧栏跑上述专项。其余英化或交接首跑 `python <skills>/cocos-game-to-english/scripts/run_skill.py next "<目标路径>"`（别名 `status` / `autopilot`），锁定路由（`source_fresh` / `source_in_progress` / `handoff` / `preview_or_package_only`）、阶段（`1`～`5`）、引擎与钱包策略；**严格执行 `[EXACT_NEXT_COMMAND]`，禁跳步**。
-2. **禁伪造证据、授权内最小修补**：不在 `docs/`、`qa/` 手写一次性测试、改账本或伪造指纹与交接清单；审查包用 `run_skill.py build-review-bundle` 生成。已复现故障核日志并在独立候选最小修补后复验，不降门槛。仅交 ZIP 时不改已装 Skill。
-3. **完工交接包真机同效预览**：仅预览 `*_完工交接包.zip`、测试 `.zip` 或导出目录直跑 `run_skill.py quick-preview "<路径>" --open`，自动验包体、大小写与约 5 秒首屏；本地修改跑 `next` 继承账本。
-4. **接图前核 Native 能开局**：新工程第 1 阶段跑 `native-preflight`；未完时照常生图并经同源网关看图（禁本地 OCR；无 CLI 出核对码板退 7），图留工作目录（`art-factory` 退 6），通过后复跑接图。第 3 阶段先 `web-mobile` 过中文与美工检查，再单次导出同版 ByteDance。
+1. **首步状态机**：仅预览包直跑 `quick-preview`；仅改侧栏跑上述专项；**仅替换单张或少量已有同尺寸图片时直跑 `run_skill.py check-image --project "<工程>" --image "<图片路径>" --refresh-receipts` 单图快检并增量重打包，禁触发全量重跑**。其余任务首跑 `python <skills>/cocos-game-to-english/scripts/run_skill.py next "<目标路径>"`（别名 `status` / `autopilot`），锁定路由（`source_fresh` / `source_in_progress` / `handoff` / `preview_or_package_only`）与阶段（`1`～`5`），严格执行 `[EXACT_NEXT_COMMAND]`。
+2. **禁伪造证据、最小修补**：不在 `docs/`、`qa/` 手写一次性测试、改账本或伪造指纹与交接清单；审查包用 `run_skill.py build-review-bundle` 生成。已复现故障核日志并在独立候选最小修补后复验，不降门槛。仅交 ZIP 时不改已装 Skill。
+3. **同效预览**：预览 `*_完工交接包.zip`、测试 `.zip` 或导出目录直跑 `run_skill.py quick-preview "<路径>" --open`，自动验包体、大小写与约 5 秒首屏；本地修改跑 `next` 继承账本。
+4. **首检与构建顺序**：新工程第 1 阶段跑 `native-preflight`；未完时照常生图并经同源网关看图（禁本地 OCR；无 CLI 出核对码板退 7），图留工作目录（`art-factory` 退 6），通过后复跑接图。第 3 阶段先 `web-mobile` 过中文与美工检查，再单次导出同版 ByteDance。
 
 ## 开工与共用规则
 

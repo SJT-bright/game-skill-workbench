@@ -20,7 +20,7 @@ description: "把可运行的中文 Cocos 游戏英化，保留玩法、关卡�
 
 ## 执行与防连坐路由
 
-1. **首步状态机**：仅预览包直跑 `quick-preview`；仅改侧栏跑上述专项；**仅替换单张或少量已有同尺寸图片时直跑 `run_skill.py check-image --project "<工程>" --image "<图片路径>" --refresh-receipts` 单图快检并增量重打包，禁触发全量重跑**。其余任务首跑 `python <skills>/cocos-game-to-english/scripts/run_skill.py next "<目标路径>"`（别名 `status` / `autopilot`），锁定路由（`source_fresh` / `source_in_progress` / `handoff` / `preview_or_package_only`）与阶段（`1`～`5`），严格执行 `[EXACT_NEXT_COMMAND]`。
+1. **首步状态机**：仅预览包直跑 `quick-preview`；仅改侧栏跑上述专项。其余任务（含单张或多张同尺寸换图与局部修脚本 bug）首跑 `python <skills>/cocos-game-to-english/scripts/run_skill.py next "<目标路径>"`（别名 `status` / `autopilot`），自动识别增量改动、刷新单图回执并走零连坐快道，锁定路由（`source_fresh` / `source_in_progress` / `handoff` / `preview_or_package_only`）与阶段（`1`～`5`），严格执行 `[EXACT_NEXT_COMMAND]`。
 2. **禁伪造证据、最小修补**：不在 `docs/`、`qa/` 手写一次性测试、改账本或伪造指纹与交接清单；审查包用 `run_skill.py build-review-bundle` 生成。已复现故障核日志并在独立候选最小修补后复验，不降门槛。仅交 ZIP 时不改已装 Skill。
 3. **同效预览**：预览 `*_完工交接包.zip`、测试 `.zip` 或导出目录直跑 `run_skill.py quick-preview "<路径>" --open`，自动验包体、大小写与约 5 秒首屏；本地修改跑 `next` 继承账本。
 4. **首检与构建顺序**：新工程第 1 阶段跑 `native-preflight`；未完时照常生图并经同源网关看图（禁本地 OCR；无 CLI 出核对码板退 7），图留工作目录（`art-factory` 退 6），通过后复跑接图。第 3 阶段先 `web-mobile` 过中文与美工检查，再单次导出同版 ByteDance。

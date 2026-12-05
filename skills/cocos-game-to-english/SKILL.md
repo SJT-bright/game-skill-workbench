@@ -9,7 +9,7 @@ description: "把可运行的中文 Cocos 游戏英化，保留玩法、关卡�
 
 用户说“结合最新的skill优化这个游戏的侧栏”“优化侧栏”“整改侧边栏”，直接执行[侧栏优化专项](../cocos-english-pack/remake-core/references/tiktok-home-growth.md#侧栏优化专项)（含个人主页回访与桌面快捷方式两套引导的美术、接线、返修和实点验收；旧约定与旧回执仅供定位）。
 
-**总管本机专享版交付铁律**：本机只收不产完工交接包，最终交付一律只产出 TikTok 测试包（`*_TikTok_vN.zip`）与同版预览（`prepare_delivery.py` 自动跳过完工交接包），严禁生成或询问 `*_完工交接包.zip`；验收外包发来的交接包走 `cocos-skill-director`。
+**总管本机专享版交付铁律**：本机只收不产完工交接包，最终交付一律只出 TikTok 测试包（`*_TikTok_vN.zip`）与同版预览，严禁生成 `*_完工交接包.zip`；验交接包走 `cocos-skill-director`。
 
 
 # Cocos 游戏英化

@@ -16,7 +16,7 @@ description: "把可运行的中文 Cocos 游戏英化，保留玩法、关卡�
 
 仅适配反重力（Antigravity）与 Codex（排除 Cursor）。阶段 1 至 5 除阶段 3/4 交出过门禁的正式英文试玩链接等反馈外，不中途停下、不发阶段汇报、不反问停工（ART-12）。首轮美工必跑 `run_skill.py art-until-done --project <工程>` 直至 `[ART_DONE]`（见[美工入口](../cocos-english-pack/remake-art/SKILL.md)）；编译、分包、代码、美工或回归受阻直接按[自动返修](../cocos-english-pack/remake-core/references/execution-policy.md#当前任务中的自动返修)在工作副本修复复验；试玩链接受阻按[遇阻自修](../cocos-english-pack/remake-core/references/user-phone-preview.md#试玩链接遇阻直接修好再交)修源码重建复验，不中途空手停下，修通发本机软件内链接，严禁打开外部 Google Chrome（PREVIEW-03/04）。
 
-开工用 `run_skill.py kickoff record` 按本轮原话直记选择，未点名可选项直记缺省保持现状。失败续玩与结算双倍可选，缺省不新增，见[英化广告与经济](../cocos-english-pack/cocos-game-to-english/references/english-ad-integration.md)。先定唯一来源与工作副本，保留原工程、原 ZIP、存档与有效证据。版本以根目录 `distribution-manifest.json` 为准，子包 `PROVENANCE.json` 核同版；历史见[版本历史](../cocos-english-pack/cocos-game-to-english/版本历史.md)。
+开工默认只删不加：`start_project.py` 自动落盘 `kickoff-decisions.json` 保持原系统与原画，不增可选广告/经济/皮肤；仅用户点名时用 `run_skill.py kickoff record` 登记，见[英化广告与经济](../cocos-english-pack/cocos-game-to-english/references/english-ad-integration.md)。保留原工程、原 ZIP、存档与有效证据；版本看 `distribution-manifest.json` 与 `PROVENANCE.json`，历史见[版本历史](../cocos-english-pack/cocos-game-to-english/版本历史.md)。
 
 ## 执行与防连坐路由
 
@@ -42,14 +42,14 @@ description: "把可运行的中文 Cocos 游戏英化，保留玩法、关卡�
 
 | 项 | 工作与结果 |
 |---|---|
-| 1 | 中文字符串、Label、图片字改自然英文；首轮照原画风重做按钮和图片字。句子用英文字体；LEVEL/Level/Beginner、SCORE、货币等固定词、动态数字与符号按同套画风整组做图片字与位图字。任何首页禁现英文游戏名，不留游戏名、版本号或 Credits。 |
+| 1 | 默认极简原画（`preserve_original`）：保原画、配色与布局，仅把全部中文及含中文图/按钮改为英文；按钮走 `button_bake_router.py` 三路 1:1 整图防穿模，守穿模/压扁/切割。首页禁游戏名，不留版本号或 Credits。 |
 | 2 | 首页加个人主页回访和添加桌面，原按钮不挪。各自先开引导，确认才调用平台入口；对应入口回来核资格，点击领取且保存成功才到账，不重复发奖，普通切回前台不提示。奖励与无钱包替代按货币规则。 |
 | 3 | SFX、BGM 独立开关、十格与实时百分比，立即生效并持久保存；按固定入口的 AUDIO-01 核实际输出。 |
 | 4 | 删除分享、更多游戏、联网排行榜；核心分享奖励改激励视频，局内本地名次按固定入口的例外保留。 |
 | 5 | 修复真实的点击、触摸和操作缺陷，保持玩法。 |
 | 6 | 结算双倍可选。已接入时核 Watch Ad x2 与下方一行可点的免费 Claim；未选时保留原结算流程。 |
 | 7 | 失败续玩可选。已接入时检查完整观看后恢复本局。 |
-| 8 | 按开工决定：`none` 不加板块；点名的板块走[父子级选择](../cocos-english-pack/ad-boost/references/hierarchical-choices.md)按 choice_plan 实施。 |
+| 8 | 默认只删不加（`none`）；转盘/签到/礼包等广告板块休眠，仅用户点名调用时走[父子级选择](../cocos-english-pack/ad-boost/references/hierarchical-choices.md)按 choice_plan 实施。 |
 | 9 | 每个模式关内有暂停/设置入口，暂停窗含 Continue、Restart、Home；开窗时计时、物理和生成暂停。复用平台页面与原版暂停函数。 |
 
 ## 五阶段
@@ -82,4 +82,4 @@ description: "把可运行的中文 Cocos 游戏英化，保留玩法、关卡�
 - 用户试玩交接：[真实鼠标检查](../cocos-english-pack/remake-core/references/real-mouse-preview.md)、[Ego 倍速全场景遍历](../cocos-english-pack/remake-core/references/ego-full-sweep.md)。中文原版、英文试玩、重开和最终交接都保留真实鼠标开局及代表操作门禁；正式英文试玩前在同版 `web-mobile` 跑通 `full-sweep` 落盘回执，纯换图零连坐复用。
 - 反馈与交付：[返工交付](../cocos-english-pack/remake-core/references/returned-art-delivery.md)、[人工画面清单](../cocos-english-pack/remake-core/references/manual-visual-review.md)、[同页 H5](../cocos-english-pack/cocos-game-to-english/references/playtest-h5.md)。
 - 计时与协作：[阶段与节点计时](../cocos-english-pack/cocos-game-to-english/references/phase-timing.md)、[并行分工](../cocos-english-pack/cocos-game-to-english/references/parallel-production.md)、[源工程排雷与单通道极速流水线](../cocos-english-pack/cocos-game-to-english/references/raw-game-conflict-shield.md)。美工工厂与广告生图共用同一整机锁，默认和上限为 15；主线程统一构建和交接，任务少时不用子 Agent。
-- 第一轮美工必读[美工首轮：先出一张沿用原画风的优化主页图](../cocos-english-pack/cocos-game-to-english/references/art-first-round.md)；用户要求重设计时也读它。未用板块、历史事故与维护测试非必读。
+- 首轮默认极简原画 `preserve_original`（保原画与布局，跳过主页稿，按钮走 `button_bake_router.py` 1:1 整图防穿模，只查零中文与穿模/切割）；点名重绘切 `--art-mode art_redesign` 再读[优化主页图](../cocos-english-pack/cocos-game-to-english/references/art-first-round.md)。

@@ -75,10 +75,10 @@ description: "把可运行的中文 Cocos 游戏英化，保留玩法、关卡�
 ## 按需读取
 
 - 第一轮美工：[美工入口](../cocos-english-pack/remake-art/SKILL.md)、[Codex 多进程并发美工流水线](../cocos-english-pack/remake-art/references/codex-concurrent-art-pipeline.md)、[英文界面重建](../cocos-english-pack/cocos-game-to-english/references/english-ui-rebuild.md)、[分数与奖励行](../cocos-english-pack/cocos-game-to-english/references/score-reward-production.md)。采集先按[少返工的制作与采集](../cocos-english-pack/remake-art/references/art-iteration-workflow.md)合并路线并判定旧图能否沿用；首件不代替其他真实状态。
-- 广告按[英化模式](../cocos-english-pack/ad-boost/references/localize-mode.md)和所选板块实施。新 TK 包按[展示开关](../cocos-english-pack/remake-ads/references/ad-display-switch.md)默认开启，核远端源、现有入口、已赚取权益与免费路径。
-- SDK 回退：[固定顺序](../cocos-english-pack/cocos-game-check/references/tiktok-fixed-adaptation.md#tiktok-sdk-fallback)在开工、适配及实际 Native 交付时必检，适用于全部新旧游戏。
+- 广告按[英化模式](../cocos-english-pack/ad-boost/references/localize-mode.md)和所选板块实施，**激励广告播完强制自动关窗**。新 TK 包按[展示开关](../cocos-english-pack/remake-ads/references/ad-display-switch.md)默认开启，核远端源、入口、已赚取权益与免费路径。
+- SDK 回退：[固定顺序](../cocos-english-pack/cocos-game-check/references/tiktok-fixed-adaptation.md#tiktok-sdk-fallback)开工、适配及 Native 交付必检，适用全部新旧游戏。
 - 手机布局兼容：涉及胶囊、安全区、窄屏或触摸的新增界面与局部修复，按[五视口布局与触摸复验](../cocos-english-pack/remake-core/references/tiktok-mobile-layout-compatibility.md)记录同版基础、失败对照及浏览器/真机证据；不扩大已授权范围。
-- 平台：按 [TikTok 固定适配](../cocos-english-pack/cocos-game-check/references/tiktok-fixed-adaptation.md)读取当前阶段涉及的小节，标准件由脚本安装；检查报到哪项再读对应细节，不在开工重读全部手册。
+- 平台：按 [TikTok 固定适配](../cocos-english-pack/cocos-game-check/references/tiktok-fixed-adaptation.md)读当前阶段小节，标准件由脚本安装；报错再读细节，不开工全读。
 - 用户试玩交接：[真实鼠标检查](../cocos-english-pack/remake-core/references/real-mouse-preview.md)、[Ego 倍速全场景遍历](../cocos-english-pack/remake-core/references/ego-full-sweep.md)。中文原版、英文试玩、重开和最终交接都保留真实鼠标开局及代表操作门禁；正式英文试玩前在同版 `web-mobile` 跑通 `full-sweep` 落盘回执，纯换图零连坐复用。
 - 反馈与交付：[返工交付](../cocos-english-pack/remake-core/references/returned-art-delivery.md)、[人工画面清单](../cocos-english-pack/remake-core/references/manual-visual-review.md)、[同页 H5](../cocos-english-pack/cocos-game-to-english/references/playtest-h5.md)。
 - 计时与协作：[阶段与节点计时](../cocos-english-pack/cocos-game-to-english/references/phase-timing.md)、[并行分工](../cocos-english-pack/cocos-game-to-english/references/parallel-production.md)、[源工程排雷与单通道极速流水线](../cocos-english-pack/cocos-game-to-english/references/raw-game-conflict-shield.md)。美工工厂与广告生图共用同一整机锁，默认和上限为 15；主线程统一构建和交接，任务少时不用子 Agent。

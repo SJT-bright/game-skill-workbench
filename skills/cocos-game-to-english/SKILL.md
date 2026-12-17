@@ -1,13 +1,13 @@
 ---
 name: cocos-game-to-english
-description: "把可运行的中文 Cocos 游戏英化，保留玩法、关卡和画风。支持“结合最新的skill优化这个游戏的侧栏”，个人主页回访和桌面快捷方式先开三步图文引导，确认才跳转。先交中文原版试玩，完成适用制作与检查后交同版英文试玩及 H5 清单。接手源码和测试包时复用有效记录。【总管本机专享版】最终交付一律只出 TikTok 测试包与同版预览，禁产完工交接包。"
+description: "把可运行的中文 Cocos 游戏英化，保留玩法、关卡和画风。B07.0 纯接 TikTok 原生 Revisit Rewards（禁自绘回访/加桌面按钮、三步引导与旧 4 接口），支持批量清理旧入口。先交中文原版试玩，完工交同版英文试玩与 H5 清单。"
 ---
 
 中文来源游戏在可编辑工作副本一开始（原版预览见加载动画或首页即删，禁留到翻译后，COPY-01/COPY-02）彻底清除原游戏的隐私/用户/服务协议、软著/著作权/版号、健康游戏忠告/适龄提示、加载卡顿提示及任何公告（含中英文译文、开屏弹窗、按钮、勾选框、专用图文资源和等待分支）。删除协议不得写入虚假同意状态，平台自身的授权接口按实际功能保留。
 
 首轮英文试玩按[美工验收](../cocos-english-pack/remake-art/references/first-trial-art.md)实点本作入口、引导、广告与普通领取，核字效，修完已报问题再交链接。中文原版按阶段 1 先交。
 
-用户说“结合最新的skill优化这个游戏的侧栏”“优化侧栏”“整改侧边栏”，直接执行[侧栏优化专项](../cocos-english-pack/remake-core/references/tiktok-home-growth.md#侧栏优化专项)（含个人主页回访与桌面快捷方式两套引导的美术、接线、返修和实点验收；旧约定与旧回执仅供定位）。
+用户说“结合最新的skill优化这个游戏的侧栏”“优化侧栏”“整改侧边栏”，直跑[重访奖励与旧入口清理专项](../cocos-english-pack/remake-core/references/tiktok-home-growth.md#侧栏优化专项)（清除旧按钮/引导/旧4接口，纯接 `RevisitRewardService`）。
 
 **总管本机专享版交付铁律**：本机只收不产完工交接包，最终交付一律只出 TikTok 测试包（`*_TikTok_vN.zip`）与同版预览，严禁生成 `*_完工交接包.zip`；验交接包走 `cocos-skill-director`。
 
@@ -29,7 +29,7 @@ description: "把可运行的中文 Cocos 游戏英化，保留玩法、关卡�
 
 融合型小游戏实际超额时默认[保画质先给本机英文试玩](../cocos-english-pack/cocos-game-to-english/references/composite-web-first.md)。
 
-首页先按[双入口接线](../cocos-english-pack/remake-core/references/tiktok-home-growth.md#首页设计时接好两个平台入口)接通 PROFILE 与 SHORTCUT；首个集成 Native 包实点验证任务 SDK 晚到后的两条路径，零请求、错调或重复直接修、重建、复测。
+重访奖励按[纯新 Revisit Rewards](../cocos-english-pack/remake-core/references/tiktok-home-growth.md#首页设计时接好两个平台入口)纯接 `RevisitRewardService`（禁自绘回访/加桌面按钮、引导与旧4接口；旧工程用 `upgrade_revisit_rewards.py` 剥离并接 `HeadlessHomeGrowthBridge`）。
 
 - 新中文源码运行 `run_skill.py start --input "<源码.zip或目录>" --work "<工作副本>" --route source` 解包，先交中文原版试玩再开工；已有工作副本先看只读计划，核对后加 `--apply`，见[开工调度](../cocos-english-pack/cocos-game-to-english/references/start-project.md)。缺 Python 或引擎按[环境准备](../cocos-english-pack/cocos-game-to-english/references/portable-environment.md)。
 - `docs/checks/workflow.json` 记录 `route`：从零制作用 `source`，已完成源码与同版 ZIP 用 `handoff`（`run_skill.py start --input "<工程>" --route handoff` 核身份并写 `docs/handoff-baseline.json`）。后者先核身份、复用有效记录，不重做中文原版。旧项目按 `tiktok_finalize.py decide` 判定标准件。
@@ -43,7 +43,7 @@ description: "把可运行的中文 Cocos 游戏英化，保留玩法、关卡�
 | 项 | 工作与结果 |
 |---|---|
 | 1 | 默认极简原画（`preserve_original`）：保原画、配色与布局，仅把全部中文及含中文图/按钮改为英文；按钮走 `button_bake_router.py` 三路 1:1 整图防穿模，守穿模/压扁/切割。首页禁游戏名，不留版本号或 Credits。 |
-| 2 | 首页加个人主页回访和添加桌面，原按钮不挪。各自先开引导，确认才调用平台入口；对应入口回来核资格，点击 Claim 领取且保存成功后**立即自动关闭引导弹窗（严禁停留 Collected 页或再弹二次 Claimed 弹窗）**，不重复发奖，普通切回前台不提示。奖励与无钱包替代按货币规则。 |
+| 2 | B07.0 纯新 TikTok 原生 Revisit Rewards：禁自绘回访/加桌面按钮、三步引导与旧 4 接口；仅接 `RevisitRewardService` 查奖写盘读回后发奖并上报原生 Toast（旧按钮一律移除，领奖与弹窗自动关闭不残留）。 |
 | 3 | SFX、BGM 独立开关、十格与实时百分比，立即生效并持久保存；按固定入口的 AUDIO-01 核实际输出。 |
 | 4 | 删除分享、更多游戏、联网排行榜；核心分享奖励改激励视频，局内本地名次按固定入口的例外保留。 |
 | 5 | 修复真实的点击、触摸和操作缺陷，保持玩法。 |

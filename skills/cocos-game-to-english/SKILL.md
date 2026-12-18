@@ -29,7 +29,7 @@ description: "把可运行的中文 Cocos 游戏英化，保留玩法、关卡�
 
 融合型小游戏实际超额时默认[保画质先给本机英文试玩](../cocos-english-pack/cocos-game-to-english/references/composite-web-first.md)。
 
-重访奖励按[纯新 Revisit Rewards](../cocos-english-pack/remake-core/references/tiktok-home-growth.md#首页设计时接好两个平台入口)纯接 `RevisitRewardService`（禁自绘回访/加桌面按钮、引导与旧4接口；旧工程用 `upgrade_revisit_rewards.py` 剥离并接 `HeadlessHomeGrowthBridge`）。
+重访奖励按[纯新 Revisit Rewards](../cocos-english-pack/remake-core/references/tiktok-home-growth.md#首页设计时接好两个平台入口)纯接 `RevisitRewardService`（禁自绘旧按钮/引导/旧4接口；旧工程用 `run_skill.py upgrade-revisit` 剥离；出测试包后跑 `run_skill.py sync-revisit-config --status PREVIEW` 推送测试 App 配置）。
 
 - 新中文源码运行 `run_skill.py start --input "<源码.zip或目录>" --work "<工作副本>" --route source` 解包，先交中文原版试玩再开工；已有工作副本先看只读计划，核对后加 `--apply`，见[开工调度](../cocos-english-pack/cocos-game-to-english/references/start-project.md)。缺 Python 或引擎按[环境准备](../cocos-english-pack/cocos-game-to-english/references/portable-environment.md)。
 - `docs/checks/workflow.json` 记录 `route`：从零制作用 `source`，已完成源码与同版 ZIP 用 `handoff`（`run_skill.py start --input "<工程>" --route handoff` 核身份并写 `docs/handoff-baseline.json`）。后者先核身份、复用有效记录，不重做中文原版。旧项目按 `tiktok_finalize.py decide` 判定标准件。

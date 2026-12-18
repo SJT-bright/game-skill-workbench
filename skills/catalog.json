@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "createdAt": "2026-12-17T19:53:54.609Z",
-  "treeHash": "6a5b068483492d25eb8151d3b57533ec5c40dcef97b7135d0a259470a5012537",
+  "createdAt": "2026-12-18T12:09:03.337Z",
+  "treeHash": "5366370fef86f5bb67326bd2d16ef178c3efd489863ad8ec72a1887f7d1a248e",
   "skills": [
     {
       "name": "chrome-mobile-testing",
@@ -2071,14 +2071,14 @@
     },
     {
       "name": "cocos-game-to-english",
-      "treeHash": "40e1b2a669cbdc2272a818c0f39ca5e7f4211ac93c299c98e6fe19ea2fd056cf",
+      "treeHash": "63942dd5b2acc5b27f7b46ad767ac7a637b4fc4932a5b6dcd05aedf133bbf985",
       "fileCount": 37,
-      "bytes": 29386,
+      "bytes": 29435,
       "files": [
         {
           "path": "SKILL.md",
-          "hash": "c27bbb47e9ed1857f2377c54c466e7c04f52e0e17b13c5f1d19a2541adafc22b",
-          "size": 14951,
+          "hash": "84c9e7ffeaf9343982d0d462fcec87e472b4fd09061c8d44c9ef1cbac18b95f5",
+          "size": 15000,
           "executable": false
         },
         {

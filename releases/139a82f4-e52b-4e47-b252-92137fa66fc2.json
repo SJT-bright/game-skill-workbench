@@ -1,0 +1,259 @@
+{
+  "id": "139a82f4-e52b-4e47-b252-92137fa66fc2",
+  "skillId": "s-8ba890829a14c4a656ac",
+  "directory": "cocos-game-to-english",
+  "name": "cocos-game-to-english",
+  "version": "v148",
+  "createdAt": "2026-12-29T15:55:32.878Z",
+  "summary": "文件变更：新增 3，修改 36，移除 0。",
+  "changes": {
+    "added": 3,
+    "modified": 36,
+    "deleted": 0
+  },
+  "treeHash": "67d898c3c0ab9243d8f64d0e11093537d4684db1b6d21d9fed701c659e59293e",
+  "bytes": 44000,
+  "fileCount": 40,
+  "files": [
+    {
+      "path": "SKILL.md",
+      "hash": "68471f121953ff2b460d8a0f2fe5352ea84dbbbb11e95a4b125d09b5b08b339c",
+      "size": 15423,
+      "executable": false
+    },
+    {
+      "path": "agents/openai.yaml",
+      "hash": "9b99ff6690da96b517897bb65621a6c13017fdfbb76aadf2be78c09a5134c011",
+      "size": 200,
+      "executable": false
+    },
+    {
+      "path": "scripts/art_preflight_guard.py",
+      "hash": "e3ee5d555a77791558b76b4aa90c45272648a25bc6ca7e28f75cda3a3ed58e5d",
+      "size": 750,
+      "executable": true
+    },
+    {
+      "path": "scripts/browser_env.py",
+      "hash": "3fa800ec1f19c06e56ad3f98ad0f2e6e30eba8239c05df2cf0115e470deaa38b",
+      "size": 742,
+      "executable": true
+    },
+    {
+      "path": "scripts/build_playtest_h5.py",
+      "hash": "50c0e283825ab42cfd1a4e093d8bef6e99b1c75b8b072469bd757a421de1c4d1",
+      "size": 748,
+      "executable": true
+    },
+    {
+      "path": "scripts/check_export_images.py",
+      "hash": "61c79f77e2d2043030617959b8ae30d335c2510aa9c8e10f4b3e46b2e3d6e03c",
+      "size": 750,
+      "executable": true
+    },
+    {
+      "path": "scripts/check_machine.py",
+      "hash": "3f364fd052eff78dc42650e614c45b6a95d187bf3af96e6194172717e28d8f2b",
+      "size": 744,
+      "executable": true
+    },
+    {
+      "path": "scripts/chinese_audit.py",
+      "hash": "812609084d9b708a31b2878322a654b643fd1d73e65fa2dfea7ff827b71c5157",
+      "size": 744,
+      "executable": true
+    },
+    {
+      "path": "scripts/chinese_audit_delta.py",
+      "hash": "d8b7d36b3e488dee25d0a03871b4d31edc6c2fc1f76590b26f33dd05920fa704",
+      "size": 750,
+      "executable": true
+    },
+    {
+      "path": "scripts/composite_web_scope.py",
+      "hash": "80c8836b2e5ced6b2a9cfc0a275e2b156f45f67353285fccfdf00b60ebe3a93a",
+      "size": 750,
+      "executable": true
+    },
+    {
+      "path": "scripts/creator_build_slot.py",
+      "hash": "c0917fec8d01f92b18746c59f0968587fad21c8b1f34770cc62c010072c2bb35",
+      "size": 749,
+      "executable": true
+    },
+    {
+      "path": "scripts/doc_contract.py",
+      "hash": "3cd8ab6ffe789e2a1d5f501e27297ff6b24b6d20e538eb4858b13c368c71d992",
+      "size": 743,
+      "executable": true
+    },
+    {
+      "path": "scripts/english_copy_guard.py",
+      "hash": "355efe9d568d0678214e96b494e5b0c8d389783da42dfa8ae110251dd2fe3a43",
+      "size": 749,
+      "executable": true
+    },
+    {
+      "path": "scripts/find_creator.py",
+      "hash": "d81e7f8f1a71d5061b52e6de0031835aea10a8bf6236795909bb5b35b5d90574",
+      "size": 743,
+      "executable": true
+    },
+    {
+      "path": "scripts/first_trial_art.py",
+      "hash": "dccf3906aa54234305a2387125d7679eb4be23c92e6e2aec76d788663f5296d1",
+      "size": 746,
+      "executable": true
+    },
+    {
+      "path": "scripts/fit_english_labels.py",
+      "hash": "ee6805ca018729a02627449f95307d68a3ff2f55d0bb757df87a096173828b6f",
+      "size": 749,
+      "executable": true
+    },
+    {
+      "path": "scripts/fix_web_entry_3x.py",
+      "hash": "5a35955c717701a8314772bb254e39dc710ed87741f77d248ca672af7940a90f",
+      "size": 747,
+      "executable": true
+    },
+    {
+      "path": "scripts/garbled_names.py",
+      "hash": "8ab3bc92e296f7a7d8c6e3f947de594f7d5d270df331fb0336b789b07cb8e730",
+      "size": 744,
+      "executable": true
+    },
+    {
+      "path": "scripts/kickoff_decisions.py",
+      "hash": "1c079a86ee25976fbb385205bbe880db87a1e4851b40bdefecd7b6b8124bbcb8",
+      "size": 748,
+      "executable": true
+    },
+    {
+      "path": "scripts/layout_focus.py",
+      "hash": "1db582d4cef97534dd0c3e2fe007285802781dd7e5be5de43fa2152f0574c7f1",
+      "size": 743,
+      "executable": true
+    },
+    {
+      "path": "scripts/native_diagnostic_build.py",
+      "hash": "0ace3283e0930b7ecc8b11b2c27bbc68a48cf432176ef7fcf66a5f994523f513",
+      "size": 754,
+      "executable": true
+    },
+    {
+      "path": "scripts/native_preflight.py",
+      "hash": "3f5b9a512f3402da97005b68ff0f7f03aa327ac7f112f3cdea1a2179c11c60c8",
+      "size": 747,
+      "executable": true
+    },
+    {
+      "path": "scripts/native_source_advisory.py",
+      "hash": "612053da0015548c3b6b5aa93f25bd7f3f64e2d3cdf2718f1f80f7156b2f35a2",
+      "size": 753,
+      "executable": true
+    },
+    {
+      "path": "scripts/native_tt_scan.py",
+      "hash": "e06100917379c0ed51669e37e07d54cf006f3f1a8221880fd2cecaad982d9984",
+      "size": 745,
+      "executable": true
+    },
+    {
+      "path": "scripts/original_preview.py",
+      "hash": "214ba69d2915cd762d608a5718f09c573d791818bde4d021dde9d41695423a76",
+      "size": 747,
+      "executable": true
+    },
+    {
+      "path": "scripts/package_budget.py",
+      "hash": "20595f0e0a5fd710cd142da87c07e2b7667245b98574f7af1a2f25cb6ac6171b",
+      "size": 745,
+      "executable": true
+    },
+    {
+      "path": "scripts/prepack_fast.py",
+      "hash": "34b74a6a299d3e132282f63b4d0c0146016def3c88ea53baef3a9ada06c814db",
+      "size": 743,
+      "executable": true
+    },
+    {
+      "path": "scripts/project_autopilot.py",
+      "hash": "993ffc197924fda87830037eb0a8a8c27b396fafdea452a260725f9241de07a9",
+      "size": 748,
+      "executable": true
+    },
+    {
+      "path": "scripts/run_skill.py",
+      "hash": "817e0a95a2b2f9172bb4b3ddce8e9bd7be47ec5a0aadcf9f1adfe70dcf023100",
+      "size": 740,
+      "executable": true
+    },
+    {
+      "path": "scripts/serve_preview.py",
+      "hash": "ca601381506b1f18d08b3340b559b0dee8f49f244b5540da8a0a658b58d9cc7c",
+      "size": 744,
+      "executable": true
+    },
+    {
+      "path": "scripts/source_lang_platform_scan.py",
+      "hash": "4ec60ae07ea7103d9d18707a6aad1fd9b6028c377237703d4ecd10fb4f98cc30",
+      "size": 756,
+      "executable": true
+    },
+    {
+      "path": "scripts/stage2_pipeline.py",
+      "hash": "3fa21d8ff4daee1a4ef09d5294a2b7aa7d91b1a33978e6c10256a70d9b0ed69d",
+      "size": 746,
+      "executable": true
+    },
+    {
+      "path": "scripts/stage_timer.py",
+      "hash": "b97341d1203da05c6e3be09056f079837b6ff2b0d3cefd615d8265ba7df27ae9",
+      "size": 742,
+      "executable": true
+    },
+    {
+      "path": "scripts/start_project.py",
+      "hash": "9421a7981d4f19fbc688739e98183688932317407af4a61646bb4679bc3218ab",
+      "size": 744,
+      "executable": true
+    },
+    {
+      "path": "scripts/test_rsi_routing.py",
+      "hash": "5b6011641bd6515436bb72bbeb290b08ffab6fdcd5c4541c3b1a502c8dc3649c",
+      "size": 747,
+      "executable": true
+    },
+    {
+      "path": "scripts/trial_runtime_gate.py",
+      "hash": "5119d286e617076f2e70e7d47e94c38b6ad3b7160753506bd753eb6e87aa7460",
+      "size": 749,
+      "executable": true
+    },
+    {
+      "path": "scripts/ts_full_check.py",
+      "hash": "07847fd5f19108a7d11bc458895f41ab4b8bf15f53cc9d6cbb04db1cc166c285",
+      "size": 744,
+      "executable": true
+    },
+    {
+      "path": "scripts/ui_clipping_guard.py",
+      "hash": "1e9089d0647733c13259b27972c2c2ddd09598fe278596c502685899a31437bf",
+      "size": 748,
+      "executable": true
+    },
+    {
+      "path": "scripts/unpack_source.py",
+      "hash": "40b6ae64f7c8241f03eddecb7bc42f5ed48dfdb97cafdf765042423a52cfc66c",
+      "size": 744,
+      "executable": true
+    },
+    {
+      "path": "scripts/web_settings_identity.py",
+      "hash": "3fea7925cd13dba91ee836bbd75717745e989e3b29595f5dbd074b85edaee62e",
+      "size": 752,
+      "executable": true
+    }
+  ]
+}
